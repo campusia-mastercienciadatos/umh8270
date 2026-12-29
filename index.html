@@ -367,7 +367,7 @@ footer hr{border:0;border-top:1px solid var(--linea);margin:0 0 14px}
 /* selector de idioma (65-i18n) */
 .tb-lang{display:flex;align-items:center}.tb-sel{background:transparent;border:1px solid #3E5C7D;color:#C9D8E6;border-radius:9px;padding:6px 8px;font:600 13px var(--texto);cursor:pointer;max-width:120px}.tb-sel:hover{border-color:var(--brasa);color:#fff}.tb-sel:focus-visible{outline:2px solid var(--brasa);outline-offset:2px}.tb-sel option{color:#0F2237;background:#fff}
 /* ══ Estilos comunes de las apps CampusIA del Máster en Ciencia de Datos (se añaden a forja-base.css). ══ */
-:root{--tinta:#1B1D2A;--acero:#3A4256;--acero-claro:#7A8296;--gris:#454A5C;--papel:#F7F6F4;--linea:#DEDBD5;--linea-2:#EFEDE8;--brasa:#1F5673;--brasa-osc:#173F55;--brasa-suave:#E6F0F5;--aviso:#7A2E12;--peri:#FFC247}
+:root{--tinta:#1B1D2A;--acero:#3A4256;--acero-claro:#5F6679;--gris:#454A5C;--papel:#F7F6F4;--linea:#DEDBD5;--linea-2:#EFEDE8;--brasa:#1F5673;--brasa-osc:#173F55;--brasa-suave:#E6F0F5;--aviso:#7A2E12;--peri:#FFC247}
 .logo .anv{background:#A1222B}
 .hero{padding:44px 38px 30px;background:radial-gradient(120% 140% at 100% 0%,#3B3F58 0%,#1B1D2A 55%)}.hero h1{max-width:20ch}.hero h1 em{color:var(--peri)}.fa-inicio{margin:14px 0 0;font-size:14px;color:#D9DBE4}.fa-inicio:empty{display:none}.fa-inicio b{color:#fff}
 .eyebrow{color:#FFD98A}
@@ -461,6 +461,18 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
 .fa-sim pre.fa-cod{overflow:auto;background:#1B1D2A;color:#F1EFEA;border-radius:10px;padding:10px 12px;font:12.8px/1.55 var(--mono);margin:8px 0}.fa-sim pre.fa-cod .on{background:#5A4300;display:inline-block;width:100%}
 .logo em{color:#FFC247}.fa-sim .actions{margin:12px 0}.fa-sim .fa-ctl+.seg{margin-bottom:4px}
 .fa-sim .seg+.seg{margin-top:8px}.fa-sim .seg+svg,.fa-sim .seg+div{margin-top:10px}
+
+/* accesibilidad: el código en bloque hereda el color del bloque; zonas de pulsación de 24 px o más; enlace para saltar al contenido */
+pre code{background:none;padding:0;border-radius:0;color:inherit;font-size:inherit}
+.fa-link{min-height:24px;padding:2px 0;text-align:left}.fa-r summary{padding:6px 0}.fa-chk{min-height:28px}
+.zona h3{margin:0 0 6px;font-family:var(--display);font-size:18px}
+.topbar :focus-visible,.hero :focus-visible{outline-color:#FFC247}
+.sh h2:focus,.fa-h:focus,.hero h1:focus,main:focus{outline:none}
+.fa-salta{position:fixed;left:12px;top:-80px;z-index:90;background:#fff;color:#1B1D2A;font:700 15px var(--texto);padding:12px 18px;border-radius:0 0 12px 12px;box-shadow:var(--sombra)}.fa-salta:focus{top:0}
+/* etiquetas ocultas a la vista, pero no al lector de pantalla */
+.sdot,.tb-btn{position:relative}.sdot:not([data-state="now"]) .lbl{display:block!important;position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(max-width:900px){.tb-btn .lbl{display:block!important;position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}@media(max-width:720px){.sdot .lbl{display:block!important;position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* en el código, cada signo como se teclea (sin ligaduras) */
+pre,code,.fa-pre,.fa-cod{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 </style></head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -523,7 +535,8 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></symbol>
 <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
 </svg>
-<div class="topbar">
+<a class="fa-salta" id="salta" href="#app">Saltar al contenido</a>
+<div class="topbar" role="banner">
   <div class="tb-in">
     <button class="logo" id="goHome" type="button" aria-label="Inicio" data-i18n-attr="aria-label:Inicio"><span class="anv"><svg class="i"><use href="#i-shield"/></svg></span><span>umh<em>8270</em></span></button>
     <nav class="stepper" id="stepper" aria-label="Pasos" data-i18n-attr="aria-label:Pasos"></nav>
@@ -532,7 +545,8 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
   <div class="progress"><span id="progBar"></span></div>
 </div>
 
-<main id="app">
+<main id="app" tabindex="-1">
+<h1 class="sr-only" id="h1App" hidden></h1>
 <div class="fa-demo" id="demoBar" hidden role="status"><span data-i18n="u.demo">Estás viendo datos de demostración: nada de lo que hagas aquí se mezcla con tu progreso.</span> <button class="btn btn-sm btn-ghost" id="btnSalirDemo" type="button" data-i18n="Salir del ejemplo">Salir del ejemplo</button></div>
 
 <!-- 0 · INICIO -->
@@ -558,9 +572,9 @@ table{border-collapse:collapse;width:100%;font-size:13.8px}th{background:var(--p
   <h2 class="sec-title" data-i18n="s.ra">Resultados de aprendizaje de la guía</h2>
   <div class="card" id="inicioRA"></div>
   <h2 class="sec-title" data-i18n="Dónde va cada cosa">Dónde va cada cosa</h2>
-  <div class="zonas"><div class="zona l"><h4 data-i18n="Siempre en tu ordenador">Siempre en tu ordenador</h4><ul data-i18n="s.zl">
+  <div class="zonas"><div class="zona l"><h3 data-i18n="Siempre en tu ordenador">Siempre en tu ordenador</h3><ul data-i18n="s.zl">
 <li>Tus predicciones, respuestas, explicaciones y progreso, guardados en este navegador</li><li>Tu clave de IA</li><li>La corrección de todos los retos y los simuladores</li></ul></div>
-    <div class="zona n"><h4 data-i18n="Sale hacia tu proveedor de IA">Sale hacia tu proveedor de IA</h4><ul data-i18n="s.zn">
+    <div class="zona n"><h3 data-i18n="Sale hacia tu proveedor de IA">Sale hacia tu proveedor de IA</h3><ul data-i18n="s.zn">
 <li>Solo si usas el tutor de IA: el reto, su solución resuelta (para guiarte) y lo que le escribes, con los datos personales enmascarados</li><li>Antes del primer envío ves lo que sale</li></ul></div></div>
 </section>
 
@@ -2447,7 +2461,7 @@ function pintaFases(id) { const f = lab(id).fase; $('fases-' + id).innerHTML = F
 function pintaSim(id) {
   const box = $('sim-' + id), Lb = lab(id);
   SIM[id].pinta(box); pintaMetas(id);
-  box.classList.toggle('fa-bloq', Lb.fase === 0);
+  box.classList.toggle('fa-bloq', Lb.fase === 0); if (Lb.fase === 0) [...box.children].forEach(e => { e.inert = true; e.setAttribute('inert', ''); if (e.matches('svg')) e.querySelectorAll('[tabindex]').forEach(p => p.setAttribute('tabindex', '-1')); });
   if (Lb.fase === 0) { const v = document.createElement('div'); v.className = 'fa-velo'; v.innerHTML = `<p>${esc(t('Primero haz tu predicción: el simulador se abre después.'))}</p>`; box.appendChild(v); }
 }
 
@@ -2734,7 +2748,7 @@ const pts2 = (a, x, y, col, r = 4) => a.map(p => `<circle cx="${r1(x(p[0]))}" cy
 
 /* valores con tres cifras significativas y tabla sencilla (se repiten en varios simuladores) */
 const p3 = v => fmtN(+Number(v).toPrecision(3));
-const tabla = (cab, filas) => `<div class="fa-tw"><table><thead><tr>${cab.map(c => `<th>${mu(c)}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const tabla = (cab, filas) => `<div class="fa-tw"><table><thead><tr>${cab.map(c => `<th scope="col">${mu(c)}</th>`).join('')}</tr></thead><tbody>${filas.map(f => `<tr>${f.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const leyenda = items => `<p class="fa-leyenda">${items.map(([c, txt]) => `<span><i style="background:${c}"></i>${esc(txt)}</span>`).join('')}</p>`;
 const lx = v => Math.log10(v);
 
@@ -3093,6 +3107,23 @@ function pintaRefs() { $('refs').innerHTML = REFS.map(r => `<li>${esc(r.txt)}${r
 
 /* barra inferior: en los laboratorios, «siguiente» vuelve a la ruta */
 $('navNext').onclick = () => { if (step === HPROF) return go(0); if (esHub(step)) return go(1); go(step === STEPS.length - 1 ? 0 : step + 1); };
+
+/* ── accesibilidad: lo que los simuladores pintan por su cuenta se completa aquí ── */
+function completaA11y(raiz = document) {
+  raiz.querySelectorAll('th:not([scope])').forEach(e => { e.scope = e.closest('thead') || e.parentElement.rowIndex === 0 ? 'col' : 'row'; });
+  raiz.querySelectorAll('[role=group]:not([aria-label]):not([aria-labelledby])').forEach(e => { let p = e.previousElementSibling; while (p && !p.matches('.help,h3,.fa-h')) p = p.previousElementSibling; const n = (p || e.closest('.card')?.querySelector('h3,.fa-h'))?.textContent.trim(); e.setAttribute('aria-label', n || q3('Opciones', 'Options', 'Opções')); });
+  raiz.querySelectorAll('.screen.on pre,.screen.on .fa-tw,.screen.on .fa-pre').forEach(e => { const s = e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1; if (s && !e.hasAttribute('tabindex')) { e.tabIndex = 0; e.setAttribute('role', 'region'); e.setAttribute('aria-label', e.closest('details')?.querySelector('summary')?.textContent.trim() || (e.matches('.fa-tw') ? q3('Tabla con desplazamiento', 'Scrollable table', 'Tabela com deslocamento') : q3('Texto con desplazamiento', 'Scrollable text', 'Texto com deslocamento'))); } else if (!s && e.getAttribute('role') === 'region') { ['tabindex', 'role', 'aria-label'].forEach(a => e.removeAttribute(a)); } });
+}
+const a11yYa = () => completaA11y();
+new MutationObserver(a11yYa).observe($('app'), {childList: true, subtree: true}); window.addEventListener('resize', a11yYa); document.addEventListener('toggle', a11yYa, true);
+/* título de la pantalla y foco al cambiar de pantalla, para que el lector anuncie dónde se está */
+function rotulos() { $('salta').textContent = q3('Saltar al contenido', 'Skip to content', 'Saltar para o conteúdo'); $('h1App').textContent = document.title; $('h1App').hidden = step === 0; $$('.sdot,.tb-btn').forEach(b => { b.title = b.querySelector('.lbl')?.textContent || ''; }); }
+window.addEventListener('langchange', rotulos);
+$('salta').onclick = e => { e.preventDefault(); $('app').focus(); $('app').scrollIntoView(); };
+go = (antes => i => { antes(i); rotulos(); completaA11y(); if (window.APP_LISTA) { const h = document.querySelector('.screen.on .sh h2, .screen.on .hero h1'); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); } } })(go);
+/* ventanas: el foco entra, no se escapa y vuelve a donde estaba */
+const a11yVuelve = {};
+$$('.modal').forEach(m => new MutationObserver(() => { const on = m.classList.contains('on'); if (on === !!a11yVuelve[m.id]) return; const resto = [...document.body.children].filter(e => !e.contains(m) && !e.matches('script,style,.toast,.modal')); if (on) { a11yVuelve[m.id] = document.activeElement || document.body; resto.forEach(e => { e.inert = true; }); (m.querySelector('input:not([type=hidden]),select,button') || m).focus(); } else { const v = a11yVuelve[m.id]; delete a11yVuelve[m.id]; if (!Object.keys(a11yVuelve).length) resto.forEach(e => { e.inert = false; }); if (v.isConnected) v.focus({preventScroll: true}); } }).observe(m, {attributes: true, attributeFilter: ['class']}));
 
 /* ── arranque: español por defecto, salvo que la persona haya elegido otro idioma o venga ?lang= ── */
 (async () => {
