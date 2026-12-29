@@ -1,0 +1,95 @@
+{
+ "codigo": "8270",
+ "version": "1.0.0",
+ "asignatura": {
+  "es": "Internet de las cosas",
+  "en": "Internet of Things",
+  "pt": "Internet das coisas"
+ },
+ "title": {
+  "es": "umh8270 · Internet de las cosas",
+  "en": "umh8270 · Internet of Things",
+  "pt": "umh8270 · Internet das coisas"
+ },
+ "eyebrow": {
+  "es": "UMH 8270 · Máster Universitario en Estadística Computacional y Ciencia de Datos para la Toma de Decisiones",
+  "en": "UMH 8270 · Master's Degree in Computational Statistics and Data Science for Decision Making",
+  "pt": "UMH 8270 · Mestrado Universitário em Estatística Computacional e Ciência de Dados para a Tomada de Decisões"
+ },
+ "h1": {
+  "es": "Del sensor <em>a la alarma</em>",
+  "en": "From sensor <em>to alarm</em>",
+  "pt": "Do sensor <em>ao alarme</em>"
+ },
+ "lede": {
+  "es": "Ocho laboratorios de Internet de las Cosas: decide dónde se procesa cada dato, muestrea una señal, controla un relé, suscríbete a temas MQTT, alarga una batería, llega más lejos por radio, envía menos y afina una alarma. Primero predices, luego lo compruebas y después practicas con retos corregidos por código. Funciona sin clave de IA.",
+  "en": "Eight Internet of Things labs: decide where each piece of data is processed, sample a signal, control a relay, subscribe to MQTT topics, extend a battery, reach further by radio, send less and tune an alarm. First you predict, then you check, and then you practise with challenges marked by code. Works without an AI key.",
+  "pt": "Oito laboratórios de Internet das Coisas: decida onde se processa cada dado, amostre um sinal, controle um relé, subscreva temas MQTT, prolongue uma bateria, chegue mais longe por rádio, envie menos e afine um alarme. Primeiro prevê, depois comprova e a seguir pratica com desafios corrigidos por código. Funciona sem chave de IA."
+ },
+ "que": {
+  "es": "Ocho laboratorios interactivos de apoyo a Internet de las Cosas (UMH 8270): arquitecturas, sensores, actuadores, MQTT, consumo, radio, envío de datos y detección de anomalías.",
+  "en": "Eight interactive labs supporting Internet of Things (UMH 8270): architectures, sensors, actuators, MQTT, power consumption, radio, data sending and anomaly detection.",
+  "pt": "Oito laboratórios interativos de apoio a Internet das Coisas (UMH 8270): arquiteturas, sensores, atuadores, MQTT, consumo, rádio, envio de dados e deteção de anomalias."
+ },
+ "modelo": {
+  "es": "Los simuladores imitan placas, redes y baterías con modelos simples y valores orientativos. Antes de montar algo real, consulta la hoja de datos del componente y la normativa de radio.",
+  "en": "The simulators imitate boards, networks and batteries with simple models and indicative values. Before building something real, check the component data sheet and the radio regulations.",
+  "pt": "Os simuladores imitam placas, redes e baterias com modelos simples e valores orientativos. Antes de montar algo real, consulte a folha de dados do componente e a regulamentação de rádio."
+ },
+ "tutor": "Pide justificar cada decisión de diseño con un número: latencia, consumo, alcance o volumen de datos.",
+ "desc": {
+  "es": "Arquitecturas, sensores, actuadores, MQTT, consumo, radio, envío de datos y anomalías.",
+  "en": "Architectures, sensors, actuators, MQTT, power, radio, data sending and anomalies.",
+  "pt": "Arquiteturas, sensores, atuadores, MQTT, consumo, rádio, envio de dados e anomalias."
+ },
+ "icono": "cpu",
+ "autores": [
+  {
+   "nombre": "Fernando",
+   "apellidos": "Borrás Rocher",
+   "afiliacion": "Universidad Miguel Hernández de Elche",
+   "orcid": "0000-0002-5519-4573"
+  },
+  {
+   "nombre": "Manuel",
+   "apellidos": "Quesada Martínez",
+   "afiliacion": "Universidad Miguel Hernández de Elche",
+   "orcid": "0000-0003-0487-308X"
+  },
+  {
+   "nombre": "Lidia",
+   "apellidos": "Ortiz Henarejos",
+   "afiliacion": "Universidad Miguel Hernández de Elche",
+   "orcid": "0000-0003-3676-5382"
+  }
+ ],
+ "guia": {
+  "ra_es": [
+   "Comprender los conceptos y principios básicos del paradigma IoT",
+   "Conocer las arquitecturas y protocolos relacionados con el IoT y sus elementos",
+   "Conocer los fundamentos de la conectividad de diferentes tipos de sensores y actuadores a través de las redes de sensores basadas en IoT",
+   "Utilizar plataformas actuales para la gestión de datos IoT",
+   "Diseñar y programar soluciones IoT eficientes para la recolección y análisis de datos",
+   "Identificar y analizar casos de uso de IoT en entornos reales"
+  ],
+  "ra_en": [
+   "To understand the basic concepts and principles of the IoT paradigm.",
+   "Understand IoT-related architectures and protocols and their elements.",
+   "Understand the fundamentals of connectivity of different types of sensors and actuators through IoT-based sensor networks.",
+   "Using existing platforms for IoT data management",
+   "Designing and programming efficient IoT solutions for data collection and analysis",
+   "Identify and analyse IoT use cases in real-world environments."
+  ],
+  "ud_es": [
+   "Introducción al IoT",
+   "Tecnologías y herramientas relacionadas",
+   "Gestión de datos e IoT"
+  ],
+  "ud_en": [
+   "Introduction to IoT",
+   "Related technologies and tools",
+   "Data management and IoT"
+  ],
+  "val": "29/06/2026"
+ }
+}
